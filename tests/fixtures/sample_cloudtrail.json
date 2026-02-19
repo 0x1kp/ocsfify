@@ -1,0 +1,261 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T10:30:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "Mozilla/5.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE1",
+        "arn": "arn:aws:iam::123456789012:user/alice",
+        "accountId": "123456789012"
+      },
+      "requestID": "req-001",
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "eventType": "AwsConsoleSignIn",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T10:35:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.22",
+      "userAgent": "Mozilla/5.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE2",
+        "arn": "arn:aws:iam::123456789012:user/bob",
+        "accountId": "123456789012"
+      },
+      "requestID": "req-002",
+      "errorCode": "Failed authentication",
+      "errorMessage": "No username found in supplied account",
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "eventType": "AwsConsoleSignIn",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T11:00:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-sdk-python/1.28.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE1",
+        "arn": "arn:aws:iam::123456789012:user/alice",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::123456789012:role/AdminRole"
+          }
+        }
+      },
+      "requestID": "req-003",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/AdminRole",
+        "roleSessionName": "alice-session"
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLE"
+        }
+      },
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T12:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.13.0",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLE:alice-session",
+        "arn": "arn:aws:sts::123456789012:assumed-role/AdminRole/alice-session",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::123456789012:role/AdminRole"
+          }
+        }
+      },
+      "requestID": "req-004",
+      "requestParameters": {
+        "bucketName": "my-data-bucket",
+        "key": "reports/2024/q1.csv"
+      },
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T12:05:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-west-2",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.13.0",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLE:alice-session",
+        "arn": "arn:aws:sts::123456789012:assumed-role/AdminRole/alice-session",
+        "accountId": "123456789012",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::123456789012:role/AdminRole"
+          }
+        }
+      },
+      "requestID": "req-005",
+      "requestParameters": {
+        "bucketName": "my-data-bucket",
+        "key": "uploads/data.json"
+      },
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T13:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-sdk-java/2.20.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE3",
+        "arn": "arn:aws:iam::123456789012:user/charlie",
+        "accountId": "123456789012"
+      },
+      "requestID": "req-006",
+      "requestParameters": {
+        "instancesSet": {},
+        "filterSet": {}
+      },
+      "responseElements": null,
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T14:00:00Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.50",
+      "userAgent": "aws-cli/2.13.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE4",
+        "arn": "arn:aws:iam::123456789012:user/mallory",
+        "accountId": "123456789012"
+      },
+      "requestID": "req-007",
+      "requestParameters": {
+        "name": "my-trail"
+      },
+      "responseElements": null,
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T15:00:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.50",
+      "userAgent": "aws-cli/2.13.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE4",
+        "arn": "arn:aws:iam::123456789012:user/mallory",
+        "accountId": "123456789012"
+      },
+      "requestID": "req-008",
+      "requestParameters": {
+        "userName": "backdoor-user"
+      },
+      "responseElements": {
+        "user": {
+          "userName": "backdoor-user",
+          "userId": "AIDANEWUSER",
+          "arn": "arn:aws:iam::123456789012:user/backdoor-user"
+        }
+      },
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T15:05:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.50",
+      "userAgent": "aws-cli/2.13.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE4",
+        "arn": "arn:aws:iam::123456789012:user/mallory",
+        "accountId": "123456789012"
+      },
+      "requestID": "req-009",
+      "requestParameters": {
+        "userName": "backdoor-user",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2024-01-15T15:10:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.50",
+      "userAgent": "aws-cli/2.13.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLE4",
+        "arn": "arn:aws:iam::123456789012:user/mallory",
+        "accountId": "123456789012"
+      },
+      "requestID": "req-010",
+      "requestParameters": {
+        "userName": "backdoor-user"
+      },
+      "responseElements": {
+        "accessKey": {
+          "accessKeyId": "AKIAEXAMPLE",
+          "status": "Active",
+          "userName": "backdoor-user"
+        }
+      },
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    }
+  ]
+}
